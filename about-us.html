@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Otorgar Tour and Travels</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome CDN link -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome CDN for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* Isolated about page styles */
+        .about-page {
+            --about-primary: #0066cc;
+            --about-secondary: #00a0e9;
+            --about-accent: #ff7e33;
+            --about-light: #f8fafc;
+            --about-dark: #1e293b;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.5;
+            color: var(--about-dark);
+            background-color: #f9f9f9;
+        }
+
+        .about-page * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            height: 400px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)),
+                url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .about-hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            animation: aboutFadeIn 1s ease-in-out;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes aboutFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .about-container {
+            max-width: 1250px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .about-content {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 50px;
+            position: relative;
+            top: -50px;
+            margin-bottom: -50px;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-header h2 {
+            color: var(--about-primary);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .about-header p {
+            color: var(--about-dark);
+            font-size: 1.1rem;
+        }
+
+        .about-h2 {
+            color: var(--about-primary);
+            font-size: 1.5rem;
+            margin-top: 40px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(0, 102, 204, 0.3);
+            position: relative;
+        }
+
+        .about-h2:after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--about-primary), var(--about-secondary));
+        }
+
+        .about-h3 {
+            color: var(--about-secondary);
+            font-size: 1.3rem;
+            margin-top: 25px;
+        }
+
+        .about-highlight-box {
+            background-color: rgba(0, 160, 233, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--about-primary);
+            margin: 25px 0;
+        }
+
+        .about-contact-card {
+            background: linear-gradient(135deg, var(--about-primary), var(--about-secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 40px;
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .about-contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-contact-card h3 {
+            color: white;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .about-contact-card a {
+            color: white;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        .about-ul {
+            padding-left: 20px;
+            list-style: none;
+        }
+
+        .about-li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .about-li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--about-accent);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .team-info h4 {
+            color: var(--about-primary);
+            margin-bottom: 5px;
+        }
+
+        .team-info p {
+            color: var(--about-secondary);
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-hero {
+                height: 300px;
+            }
+
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-hero p {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Your existing header -->
+   <div class="card" style="background: linear-gradient(to right,#ccb610 ,#020f63);">
+        <div class="card-body">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <div class="container">
+                    <img src="OtorImage/Otorgar.png" style="height: 125px;width: 169px;margin-top: -79px;" />
+
+                    <!-- Navbar Toggler for Mobile Devices -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <!-- Navbar Links -->
+                    <div class="collapse navbar-collapse" id="Div1">
+                        <ul class="navbar-nav ms-auto d-flex justify-content-center w-100">
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="https://www.otorgartourandtravels.com/"
+                                    onclick="toggleContent('home')"><b>Home</b></a>
+                            </li>
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="https://www.otorgartourandtravels.com/about-us.html"
+                                    onclick="toggleContent('about')"><b>About Us</b></a>
+                            </li>
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="https://www.otorgartourandtravels.com/Blog.html"
+                                    onclick="toggleContent('travel')"><b>Blog</b></a>
+                            </li>
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="#"
+                                    onclick="toggleContent('hotel')"><b>Hotel Deals</b></a>
+                            </li>
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="https://www.otorgartourandtravels.com/contact-us.html"
+                                    onclick="toggleContent('contact')"><b>Contact Us</b></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Phone Number with Click-to-Call and Blinking Call Icon -->
+                    <div class="col-auto contact-phone d-flex align-items-center" style="margin-top: -21px;">
+                        <a href="tel:+18556540444" class="text-dark d-flex align-items-center">
+                            <img src="OtorImage/call-component-header.gif" alt="Call for Deals"
+                                style="max-height: 30px; margin-right: 10px;" />
+                            <div>
+                                <!-- <p class="m-0">Call 24/7 for our best deals</p> -->
+                                <p class="m-0" style="color: white;"><strong>+1877-747-7062</strong></p>
+
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- About Us Content -->
+    <div class="about-page">
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="about-hero-content">
+                <h1>About Otorgar Tour and Travels</h1>
+                <p>Discover our story, values, and commitment to exceptional travel experiences</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="about-container">
+            <div class="about-content">
+                <div class="about-header">
+                    <h2>About Us</h2>
+                    <p>Your trusted partner in travel experiences</p>
+                </div>
+
+                <p>At <strong>Otorgar Tour and Travels</strong>, we believe that travel is more than just a journey—it's a personalized experience that brings people closer to the world and to themselves. Established with a vision to make travel seamless, affordable, and unforgettable, Otorgar has grown into a trusted name in the travel industry, offering a comprehensive range of services for domestic and international travelers.</p>
+
+                <h2 class="about-h2">Our Services</h2>
+                <p>We specialize in tailor-made holiday packages, flight bookings, hotel reservations, visa assistance, and guided tours. Whether you're planning a peaceful family vacation, a romantic honeymoon, a spiritual pilgrimage, or a corporate retreat, Otorgar Tour and Travels crafts every itinerary with attention to detail and a passion for service.</p>
+
+                <div class="about-highlight-box">
+                    <h3 class="about-h3">Why Travel With Us?</h3>
+                    <ul class="about-ul">
+                        <li class="about-li">Personalized travel planning for every budget and preference</li>
+                        <li class="about-li">24/7 customer support throughout your journey</li>
+                        <li class="about-li">Competitive pricing with no hidden fees</li>
+                        <li class="about-li">Trusted partnerships with airlines, hotels, and local experts</li>
+                        <li class="about-li">Stress-free booking experience with expert guidance</li>
+                    </ul>
+                </div>
+
+                <h2 class="about-h2">Our Team</h2>
+                <p>Our team of experienced travel consultants is committed to providing 24/7 support, personalized travel planning, and competitive pricing to ensure a hassle-free and delightful travel experience. We partner with leading airlines, hotels, and local travel agencies to provide our clients with the best value and genuine hospitality, wherever their journey takes them.</p>
+
+                
+
+                <h2 class="about-h2">Our Promise</h2>
+                <p>Let Otorgar Tour and Travels be your trusted companion in exploring the world. From the moment you dream of travel to the time you return home, we're here to guide you every step of the way.</p>
+
+                <div class="about-contact-card">
+                    <h3>Ready to Plan Your Next Adventure?</h3>
+                    <p>Contact our travel experts today to create your perfect itinerary.</p>
+                    <p><i class="fas fa-phone-alt"></i> <a href="tel:+18777477062">+1877-747-7062</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:Info@OtorgartourandTravels.org">Info@OtorgartourandTravels.org</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" style=" margin-top: -50px; background: linear-gradient(to right, #2247ad, #41c3e0); padding: 2rem 0; color: white;">
+    <!-- Quick Links Section -->
+    <div class="container">
+        <div class="quick-links" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 2rem;">
+           
+
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/home.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Home
+                </a>
+            </div>
+
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/contact-us.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Contact Us
+                </a>
+            </div>
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/service.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Service Policy
+                </a>
+            </div>
+
+            
+            
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/Terms&Conditions.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Terms & Conditions
+                </a>
+            </div>
+            
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/privacy-policy.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Privacy Policy
+                </a>
+            </div>
+            
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/cancellation-policy.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Cancellation Policy
+                </a>
+            </div>
+            
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/refund-policy.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Refund Policy
+                </a>
+            </div>
+        </div>
+        
+        <!-- Hover effect for links -->
+        <style>
+            .link-item:hover {
+                background: rgba(255,255,255,0.2) !important;
+                transform: translateY(-3px);
+            }
+        </style>
+    </div>
+
+    <!-- Disclaimer Section -->
+    <div class="container" style="max-width: 900px; margin: 0 auto 2rem;">
+        <p style="text-align: center; font-size: 0.85rem; line-height: 1.6; padding: 0 1rem;">
+            <strong>Disclaimer:</strong> otorgartourandtravels.com is an independent online travel company and is unrelated to any third party. We use the Travelpayouts Affiliate Network and other affiliate tools on our website to encourage visitors to book flights, hotels, cars, and other travel services. otorgartourandtravels.com earns commissions by advertising and linking to Travelpayouts. We also use Google Ads services to bring traffic to our site and strictly follow Google Ads policies.
+        </p>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="container">
+        <div class="contact-info" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center;">
+                <i class="fas fa-map-marker-alt" style="margin-right: 10px; font-size: 1.1rem;"></i>
+                <span>47 Grant St, Rutherford, NJ 07073, USA</span>
+            </div>
+            
+            <div style="display: flex; align-items: center;">
+                <i class="fas fa-phone-alt" style="margin-right: 10px; font-size: 1.1rem;"></i>
+                <span>+1877-747-7062</span>
+            </div>
+            
+            <div style="display: flex; align-items: center;">
+                <i class="fas fa-envelope" style="margin-right: 10px; font-size: 1.1rem;"></i>
+                <span>Info@OtorgartourandTravels.org</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="container text-center" style="padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2);">
+        <p style="margin: 0; font-size: 0.9rem;">© 2024 otorgartourandtravels.com All rights reserved</p>
+    </div>
+</footer>
+
+    <!-- Airline Deal Banner -->
+    <div class="airline-deal" style="width: 100%; overflow: hidden;">
+        <img src="OtorImage/dddd.jpg" alt="Airline Deal" style="width: 100%; height: auto; display: block;"/>
+    </div>
+</body>
+
+</html>

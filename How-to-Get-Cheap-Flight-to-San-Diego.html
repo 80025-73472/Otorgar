@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zxx" class="no-js">
+<head>
+    <meta charset="utf-8">
+    <title>OtorGar - Tour and Travels</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="shortcut icon" href="https://www.Goodluckfare.com/resources/images/favicon.png">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        /* FIX FOR COLLAPSING FOOTER */
+        html, body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+        
+        footer {
+            margin-top: auto;
+        }
+        /* END FIX */
+        
+        .card-header {
+            background: linear-gradient(to right, #2247ad, #41c3e0) !important;
+            color: white;
+        }
+
+        .country-item .rounded img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .country-flag img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+        }
+
+        .navbar-nav {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .nav-link {
+            font-weight: bold;
+            color: #FFCC00;
+        }
+
+        .nav-link:hover {
+            color: #FFCC00;
+        }
+
+        .navbar-custom {
+            background-color: #8bcfea;
+        }
+
+        .airport-option {
+            display: flex;
+            align-items: center;
+        }
+
+        .airport-icon {
+            margin-right: 10px;
+        }
+
+        .input-group {
+            position: relative;
+            max-width: 100%;
+        }
+
+        .airport-search,
+        .airport-select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .icon-blue {
+            color: #007bff;
+        }
+
+        .form-control {
+            text-align: center;
+        }
+
+        .input-group .form-control {
+            padding-left: 30px;
+        }
+
+        .input-group-prepend i,
+        .input-group-append i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .airport-list {
+            display: none;
+            position: absolute;
+            background-color: white;
+            border: 1px solid #ccc;
+            max-height: 200px;
+            overflow-y: auto;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .airport-list div {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .airport-list div:hover {
+            background-color: #f1f1f1;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .d-flex .justify-content-center {
+            justify-content: center;
+        }
+
+        @media (max-width: 767px) {
+            .airport-search,
+            .airport-select {
+                width: 100%;
+            }
+
+            .input-group .form-control {
+                padding-left: 20px;
+            }
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .responsive-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-width: 100%;
+        }
+
+        .row .col-md-2:last-child .image-container {
+            margin-right: 0;
+        }
+
+        .link-item:hover {
+            background: rgba(255, 255, 255, 0.2) !important;
+            transform: translateY(-3px);
+        }
+
+        /* Enhanced Custom Styles */
+        .card {
+            border: none;
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 10px !important;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.175);
+        }
+        
+        .card-header {
+            border-radius: 10px 10px 0 0 !important;
+            padding: 1.25rem !important;
+        }
+        
+        .icon-lg {
+            font-size: 1.75rem;
+        }
+        
+        .icon-md {
+            font-size: 1.5rem;
+        }
+        
+        .destination-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .destination-image img {
+            transition: transform 0.5s ease;
+            width: 100%;
+        }
+        
+        .destination-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-caption {
+            border-top: 3px solid #3498db;
+            padding: 1rem;
+        }
+        
+        .info-box {
+            background-color: #f8f9fa;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .info-box:hover {
+            transform: translateY(-3px);
+        }
+        
+        .check-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .check-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+        
+        .check-list li:before {
+            content: "✓";
+            color: #28a745;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .contact-box a {
+            color: white !important;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .contact-box a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+        
+        .lead {
+            font-size: 1.15rem;
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .bg-primary {
+            background-color: #2c3e50 !important;
+        }
+        
+        .text-primary {
+            color: #3498db !important;
+        }
+        
+        @media (max-width: 992px) {
+            .col-md-8, .col-md-4 {
+                width: 100%;
+            }
+            
+            .destination-image {
+                margin-bottom: 1.5rem;
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+        .container{
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="container-fluid bg-secondary ps-5 pe-0 d-none d-lg-block">
+            <div class="row gx-0">
+                <div class="col-md-6 text-center text-lg-start mb-2 mb-lg-0">
+                </div>
+                <div class="col-md-6 text-center text-lg-end">
+                </div>
+            </div>
+        </div>
+        <div class="card" style="background: linear-gradient(to right,#ccb610 ,#020f63);">
+            <div class="card-body">
+                <nav class="navbar navbar-expand-lg navbar-light">
+                    <div class="container mt-3" >
+                        <img src="OtorImage/Otorgar.png" style="height: 125px;width: 169px;margin-top: -39px;" />
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="Div1">
+                            <ul class="navbar-nav ms-auto d-flex justify-content-center w-100">
+                                <li class="nav-item ms-3">
+                                    <a class="nav-link text-white font-weight-bold" href="https://www.otorgartourandtravels.com/"
+                                        onclick="toggleContent('home')"><b>Home</b></a>
+                                </li>
+                                <li class="nav-item ms-3">
+                                    <a class="nav-link text-white font-weight-bold" href="https://www.otorgartourandtravels.com/about-us.html"
+                                        onclick="toggleContent('about')"><b>About Us</b></a>
+                                </li>
+                                <li class="nav-item ms-3">
+                                    <a class="nav-link text-white font-weight-bold" href="https://www.otorgartourandtravels.com/Blog.html"
+                                        onclick="toggleContent('travel')"><b>Blogs</b></a>
+                                </li>
+                                <li class="nav-item ms-3">
+                                    <a class="nav-link text-white font-weight-bold" href="#"
+                                        onclick="toggleContent('hotel')"><b>Hotel Deals</b></a>
+                                </li>
+                                <li class="nav-item ms-3">
+                                    <a class="nav-link text-white font-weight-bold" href="https://www.otorgartourandtravels.com/contact-us.html"
+                                        onclick="toggleContent('contact')"><b>Contact Us</b></a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-auto contact-phone d-flex align-items-center" style="margin-top: -21px;">
+                            <a href="tel:+18556540444" class="text-dark d-flex align-items-center">
+                                <img src="OtorImage/call-component-header.gif" alt="Call for Deals"
+                                    style="max-height: 30px; margin-right: 10px;" />
+                                <div>
+                                    <p class="m-0" style="color: white;"><strong>+1877-747-7062</strong></p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="ailine">
+            <img src="OtorImage/skyj.jpg" class="responsive-img" />
+        </div>
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-md-12 mb-4">
+                    <div class="card h-100" style="max-width: 1200px; margin: 0 auto;">
+                        <div class="card-header p-3 bg-primary text-white">
+                            <h5 class="card-title m-0" style="text-align: center; font-size: 1.5rem;">Fly Affordably to San Diego with Otorgar Tour and Travels</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <p class="lead" style="font-size: 1.15rem;">
+                                        Ready to visit sunny San Diego? Whether you're heading there for a beach getaway, family fun, or a business trip, Otorgar Tour and Travels offers the easiest way to book cheap, comfortable flights to San Diego—fast, secure, and personalized for your needs.
+                                    </p>
+                                    <div class="destination-section mb-4">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <span class="icon-lg">💸</span>
+                                            <h6 class="m-0 ml-2" style="font-size: 1.25rem;">How to Get Cheap Flights to San Diego?</h6>
+                                        </div>
+                                        <p style="font-size: 1.05rem;">
+                                            At Otorgar Tour and Travels, we help you get the lowest airfare to San Diego by comparing major airlines, watching price trends, and offering expert tips on when and how to book. Fly midweek, book early, and let us find you the best deals—saving you both time and money.
+                                        </p>
+                                    </div>
+                                    <div class="info-box mb-4 p-3" style="height: auto;">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="icon-md">🌴</span>
+                                            <h6 class="m-0 ml-2" style="font-size: 1.15rem;">Why Visit San Diego?</h6>
+                                        </div>
+                                        <p class="m-0" style="font-size: 1.05rem;">
+                                            San Diego is known for its perfect weather, world-famous beaches, and vibrant culture. Visit top attractions like the San Diego Zoo, Balboa Park, USS Midway Museum, or just relax on La Jolla Shores. With a mix of adventure, family fun, and relaxation, San Diego is the ideal destination for every type of traveler.
+                                        </p>
+                                    </div>
+                                    <div class="info-box mb-4 p-3" style="height: auto;">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="icon-md">🕒</span>
+                                            <h6 class="m-0 ml-2" style="font-size: 1.15rem;">When to Visit San Diego?</h6>
+                                        </div>
+                                        <p style="font-size: 1.05rem;">
+                                            San Diego is great year-round, but the best time to visit is from **March to May** and **September to November**, when the weather is pleasant, and crowds are manageable. Summer is ideal for beach activities, while off-season months offer better deals.
+                                        </p>
+                                    </div>
+                                    <div class="benefits-section mb-4" style="height: auto;">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <span class="icon-lg">🌟</span>
+                                            <h6 class="m-0 ml-2" style="font-size: 1.25rem;">Why Book with Otorgar Tour and Travels?</h6>
+                                        </div>
+                                        <ul class="check-list" style="font-size: 1.05rem;">
+                                            <li>Best flight deals to San Diego</li>
+                                            <li>Personalized travel planning</li>
+                                            <li>24/7 support and quick booking</li>
+                                            <li>Seat selection assistance</li>
+                                            <li>Flexible baggage options</li>
+                                            <li>Secure, simple, and fast booking process</li>
+                                        </ul>
+                                        <p class="mb-0" style="font-size: 1.05rem;">
+                                            With Otorgar Tour and Travels, your trip to San Diego starts with comfort, savings, and peace of mind.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="destination-image mb-4" style="border-radius: 8px; overflow: hidden;">
+                                        <img src="https://images.unsplash.com/photo-1596701072552-671c6a6f6d2f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="San Diego" class="img-fluid w-100" style="height: 220px; object-fit: cover;">
+                                        <div class="image-caption p-3 bg-light" style="border-top: 3px solid #3498db;">
+                                            <h5 class="text-center m-0" style="font-size: 1.25rem;">San Diego, California</h5>
+                                            <p class="text-center m-0 small">The "Finest City"</p>
+                                        </div>
+                                    </div>
+                                    <div class="contact-box p-3 bg-primary text-white rounded" style="box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                        <h6 class="text-center mb-3" style="font-size: 1.25rem;">📩 Contact Us</h6>
+                                        <ul class="list-unstyled" style="font-size: 1.05rem;">
+                                            <li class="mb-2"><i class="fas fa-globe mr-2"></i> <a href="https://www.otorgartourandtravels.com" target="_blank" class="text-white">www.otorgartourandtravels.com</a></li>
+                                            <li class="mb-2"><i class="fas fa-envelope mr-2"></i> <a href="mailto:info@otorgartourandtravels.org" class="text-white">info@otorgartourandtravels.org</a></li>
+                                            <li><i class="fas fa-phone mr-2"></i> <a href="tel:+18777747072" class="text-white">1-877-774-7072</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="" style="background:  #0b3ab9;">
+
+
+
+
+        <div class="row footer-component " style="background:  #0b3ab9;">
+            <div class="bg-overlay edt54">
+                <div class="col-12 col-md-12">
+                    <div class="top-footer">
+                        <div class="container">
+                            <!--<h4>Top Destinations</h4>-->
+                            <div class="quickLinks">
+                                <div class="row ">
+                                    <div class="col-md-4 col-12 mob-hide">
+                                        <h5>Contact Us</h5>
+                                        <ul class="idht5r" style="display: inline-block;text-align: left;">
+                                            <li><a href="tel:+1-800-473-7107" class="text-white"><i
+                                                        class="bi bi-telephone-fill"></i> +1877-747-7062</a></li>
+                                            <li><a href="mailto:Info@OtorgartourandTravels.org" class="text-white"><i
+                                                        class="bi bi-envelope-at-fill"></i>
+                                                    Info@OtorgartourandTravels.org</a></li>
+                                            <li><a class="text-white"><i class="bi bi-geo-alt-fill"></i> 47 Grant St,
+                                                    Rutherford, NJ 07073, USA</a></li>
+                                        </ul>
+
+                                        <img class="siehrt4 mob-hide"
+                                            src="https://www.otorgartourandtravels.com/OtorImage/bg.png" alt=""
+                                            style=" width: 80%;">
+
+                                    </div>
+                                    <div class="col-lg-8">
+                                        <div class="row">
+
+                                            <div class="col-md-4 col-12 dtedtws">
+                                                <h5 style="color: white;">Top USA Desitination</h5>
+                                                <ul style="display: inline-block;text-align: left;">
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Francisco.html"
+                                                            style=" color: white;">Flights to san franciso</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flights-to-Atlanta.html"
+                                                            style=" color: white;">Flights to Atalanta</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Austin.html"
+                                                            style=" color: white;">Flights to Austin</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Chicago.html"
+                                                            style=" color: white;">Flights to Chicago</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Honolulu.html"
+                                                            style=" color: white;">Flights to Honolulu</a></li>
+
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-4 col-12 dtedtws">
+                                                <ul style="display: inline-block;text-align: left;">
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-New-York.html" style=" color: white;">
+                                                            Flights to Newyork </a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Portland.html" style=" color: white;">
+                                                            Flights to portland</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Los-Angeles.html"
+                                                            style=" color: white;">Flights to Los Angeles</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Miami.html"
+                                                            style=" color: white;">Flights to Miami</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Baltimore.html"
+                                                            style=" color: white;">Book Flight to Baltimore</a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-md-4 col-12">
+                                                <ul style="display: inline-block;text-align: left;">
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Boston.html" style=" color: white;">
+                                                            Book Flight to Boston </a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/" style=" color: white;">
+                                                            Book Flight to Denver</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Orlando.html" style=" color: white;">
+                                                            Book Flight to Orlando</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-San-Diego.html"
+                                                            style=" color: white;">Book Flight to San Diego</a></li>
+                                                    <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                            href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Tampa.html" style=" color: white;">
+                                                            Book Flight to Tampa</a></li>
+                                                </ul>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row mt-4">
+                                            <div class="col-lg-8">
+                                                <h5 style="margin-right: 203px;">Top International Destinations</h5>
+                                                <div class="row">
+                                                    <br>
+                                                    <div class="col-md-6 col-12 dtedtws">
+                                                        <ul style="display: inline-block;text-align: left;">
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href=""
+                                                                    style=" color: white;">Book Flight to Bangkok</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Barcelona.html"
+                                                                    style=" color: white;">Book Flight to Barcelona</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Cancun.html"
+                                                                    style=" color: white;">Book Flight to Cancun</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-London.html"
+                                                                    style=" color: white;">Book Flight to London</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Paris.html"
+                                                                    style=" color: white;">Book Flight to Paris</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Rome.html"
+                                                                    style=" color: white;"> Book Flight to Rome</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Sydney.html"
+                                                                    style=" color: white;">Book Flight to Sydney</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="col-md-6 col-12 dtedtws">
+                                                        <ul style="display: inline-block;text-align: left;">
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Toronto.html"
+                                                                    style=" color: white;">Book Flight to Toronto</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Vancouver.html"
+                                                                    style=" color: white;">Book Flight to Vancouver</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Dubai.html"
+                                                                    style=" color: white;">Book Flight to Dubai</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Florida.html"
+                                                                    style=" color: white;">Book Flight to Florida</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Hawaii.html"
+                                                                    style=" color: white;">Book Flight to Hawaii</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Melbourne.html"
+                                                                    style=" color: white;">Book Flight to Melbourne</a>
+                                                            </li>
+                                                            <li> <i class="bi bi-chevron-double-right text-white"></i>
+                                                                <a href="https://otorgartourandtravels.com/How-to-Get-Cheap-Flight-to-Singapore.html"
+                                                                    style=" color: white;">Book Flight to Singapore</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-lg-4">
+                                                <h5 style="margin-right: 61px;">Quick Links</h5>
+                                                <div class="col-md-12 col-12">
+                                                    <ul class="idht5r" style="display: inline-block;text-align: left;">
+                                                        <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                                href="https://www.otorgartourandtravels.com/home.html"
+                                                                style=" color: white;"> Home</a></li>
+                                                        <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                                href="https://www.otorgartourandtravels.com/about-us.html"
+                                                                style=" color: white;"> About Us </a></li>
+                                                        <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                                href="https://www.otorgartourandtravels.com/contact-us.html"
+                                                                style=" color: white;">Contact Us </a></li>
+                                                        <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                                href="https://www.otorgartourandtravels.com/privacy-policy.html"
+                                                                target="_blank" style=" color: white;">Privacy Policy
+                                                            </a></li>
+                                                        <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                                href="https://www.otorgartourandtravels.com/Terms&Conditions.html"
+                                                                target="_blank" style=" color: white;"> Terms &amp;
+                                                                Conditions </a></li>
+                                                        <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                                href="https://www.otorgartourandtravels.com/refund-policy.html"
+                                                                target="_blank" style=" color: white;">refund Policy
+                                                            </a></li>
+                                                        <li> <i class="bi bi-chevron-double-right text-white"></i> <a
+                                                                href="https://www.otorgartourandtravels.com/cancellation-policy.html"
+                                                                target="_blank" style=" color: white;">cancellation
+                                                                Policy </a></li>
+
+                                                    </ul>
+
+                                                    <div class="social-media" style="margin-bottom: 20px;">
+                                                        <h5>Follow Us :</h5>
+                                                        <div class="clearfix"></div>
+                                                        <a href="https://www.facebook.com/holidaybreakzus/"
+                                                            target="_blank" title="Facebook" class="icoFacebook">
+                                                            <img src="https://www.otorgartourandtravels.com/OtorImage/fb.jpg"
+                                                                alt="facebook"
+                                                                style="width: 37px; border-radius: 14px;"></a>
+
+                                                        <a href="https://www.instagram.com/holidaybreakzus/"
+                                                            target="_blank" title="Instagram" class="icoinstagram">
+                                                            <img src="https://www.otorgartourandtravels.com/OtorImage/instagram.webp"
+                                                                alt="instagram"
+                                                                style="width: 37px; border-radius: 14px;"></a>
+
+                                                        <a href="https://www.pinterest.com/holidaybreakzUs/"
+                                                            target="_blank" title="Pinterest" class="icoTwitter">
+                                                            <img src="https://www.otorgartourandtravels.com/OtorImage/pinterest.avif"
+                                                                alt="Pinterest"
+                                                                style="width: 26px; border-radius: 14px;"></a>
+
+                                                        <a href="https://x.com/holidaybreakzus" target="_blank"
+                                                            title="Twitter" class="icoTwitter">
+                                                            <img src="https://www.otorgartourandtravels.com/OtorImage/twitter.png"
+                                                                alt="twitter"
+                                                                style="width: 26px; border-radius: 14px;"></a>
+
+                                                    </div>
+
+
+
+                                                </div>
+
+
+
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright-block ">
+            <div class="container">
+                <div class="copyright" style="font-size: 12px; border-top: 1px solid #ffffff30; padding-top: 23px;">
+
+                    <p class="ujdhr4">otorgartourandtravels.com is represented by Friendztravel UK Limited , which is
+                        registered in 5 Phoenix House, Phoenix Business Centre, Rosslyn Crescent, Harrow, London,
+                        Middlesex, United Kingdom,&nbsp;HA1&nbsp;2SP.</p>
+
+                </div>
+
+                <div class="copyright" style="font-size: 13px; color: #c5d2ffe8;">
+                    <p style="color: #c5d2ffe8;">
+                        <b class="text-white">Disclaimer :</b>
+                        otorgartourandtravels.com is an independent online travel company and is unrelated to any third
+                        party. We use the Travelpayouts Affiliate Network and other affiliate tools on our website to
+                        encourage visitors to book flights, hotels, cars, and other travel services.
+                        otorgartourandtravels.com earns commissions by advertising and linking to Travelpayouts. We also
+                        use Google Ads services to bring traffic to our site and strictly follow Google Ads policies.
+
+                    </p>
+
+                    <p>
+                        <strong class="text-white">otorgartourandtravels.com. </strong>
+                        is an independent travel portal with no third party association. By using
+                        otorgartourandtravels.com., you agree that holidaybreakz is not accountable for any loss -
+                        direct or indirect, arising of offers, materials or links to other sites found on this website.
+                        In case of queries, reach us directly at our Contact Number <a href="tel:+1877-747-7062"
+                            style="color: #f7947d">+1877-747-7062</a> or, simply email at <a
+                            href="mailto:Info@OtorgartourandTravels.org"
+                            style="color: #f7947d">Info@OtorgartourandTravels.org</a>
+                    </p>
+                    <p>
+                        <strong class="text-white">Fare and Discount Terms for International Travel :</strong>
+                        The round-trip fares inclusive of all fuel surcharges, our service fees and taxes that are
+                        displayed here are subject to change during the booking, and we do not take any responsibility
+                        for the varying fares, as these fares are based on historic data and cannot be guaranteed until
+                        ticketed. For best fares, book 21 days prior to departure.
+                    </p>
+                    <p>
+                        <strong class="text-white">Disclaimer On Machine Translation :</strong>
+                        This content has been translated via Google Translate and follows every precise parameter in
+                        translation. However, you cannot completely rely on a machine for language translation. We
+                        provide translation for your convenience, but we do not guarantee complete accuracy and
+                        dependability of the translation. Language translators are limited to mere language and are not
+                        able to translate other content like pictures, movies, flash, etc.
+                    </p>
+
+                </div>
+
+            </div>
+            <div class="srwe4">
+                <div class="container">
+                    <div class="row dfsre align-items-center">
+                        <div class="col-lg-12">
+
+                            <div class="copyright">Copyrights © 2024 - 2025, otorgartourandtravels.com. All rights
+                                reserved. </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <div class="airline-deal" style="width: 100%; overflow: hidden;">
+        <img src=" https://www.otorgartourandtravels.com/OtorImage/ddddj.jpg" alt="Airline Deal" style="width: 100%; height: auto; display: block;" />
+    </div>
+
+</body>
+</html>

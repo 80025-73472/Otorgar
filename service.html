@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="Bw94l9NBio6yWm2AJGvCGTxmQgN8Vq6jG8o79Br5Shc" />
+    <title>Otogar Tour and Travels </title>
+    <!-- Bootstrap 5.3.0-alpha1 CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome CDN link -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+        <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome CDN for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script>
+        if (window.location.hostname === 'otorgartourandtravels.com') {
+            window.location.href = 'https://www.otorgartourandtravels.com' +  window.location.pathname + window.location.search + window.location.hash;
+        }
+</script>
+   <style>
+    
+    .responsive-img {
+        width: 100%;  /* Ensures the image takes up 100% of the container width */
+        height: auto; /* Maintains the aspect ratio */
+    }
+
+    /* Remove margin-right from the last image in each row */
+    .row .col-md-2:last-child .image-container {
+        margin-right: 0;
+    }
+
+    .navbar-nav {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .cta {
+        background-color: #28a745;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .cta h3 {
+        margin: 0;
+    }
+
+    .cta p {
+        font-size: 1.25rem;
+        margin: 10px 0;
+    }
+
+    footer {
+        background-color: hsl(36, 76%, 59%);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    .navbar-nav li a {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .navbar-nav .nav-link {
+        color: #f7f5f5 !important; /* This will make the text dark */
+    }
+
+    .airport-option {
+        display: flex;
+        align-items: center;
+    }
+
+    .airport-icon {
+        margin-right: 10px;
+    }
+
+    .input-group {
+        position: relative;
+    }
+
+    .airport-select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .airport-search {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .input-group-text {
+        cursor: pointer;
+    }
+
+    .input-group {
+        max-width: 100%;
+    }
+
+    .form-control {
+        text-align: center;
+    }
+
+    .icon-blue {
+        color: #007bff; /* Blue color */
+    }
+
+    .input-group .form-control {
+        padding-left: 30px; /* Space for the icon */
+    }
+
+    .input-group-prepend i, .input-group-append i {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    @keyframes blink {
+        0% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    /* Center the navbar */
+    .navbar-nav {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* Add custom styles to the nav items */
+    .nav-link {
+        font-weight: bold; /* Make the text bold */
+        color: #007bff; /* Customize text color */
+    }
+
+    /* On hover, change text color */
+    .nav-link:hover {
+        color: #0056b3; /* Darker blue on hover */
+    }
+
+    .navbar-custom {
+        background-color: #8bcfea; /* Set the custom background color */
+    }
+
+    .airport-list {
+        display: none;
+        position: absolute;
+        background-color: white;
+        border: 1px solid #ccc;
+        max-height: 200px;
+        overflow-y: auto;
+        width: 100%;
+        z-index: 999;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .airport-list div {
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    .airport-list div:hover {
+        background-color: #f1f1f1;
+    }
+
+    .airport-option {
+        display: flex;
+        align-items: center;
+    }
+
+    .airport-icon {
+        margin-right: 8px;
+    }
+
+.responsive-img {
+    width: 100%;      
+    height: auto;     
+    display: block;    
+}
+
+.ailine {
+    max-width: 100%;  
+    overflow: hidden; 
+}
+
+</style>
+
+</head>
+
+<body>
+     <div class="card" style="background: linear-gradient(to right,#ccb610 ,#020f63);">
+        <div class="card-body">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <div class="container">
+                    <img src="OtorImage/Otorgar.png" style="height: 125px;width: 169px;margin-top: -79px;" />
+
+                    <!-- Navbar Toggler for Mobile Devices -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <!-- Navbar Links -->
+                    <div class="collapse navbar-collapse" id="Div1">
+                        <ul class="navbar-nav ms-auto d-flex justify-content-center w-100">
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="https://www.otorgartourandtravels.com/"
+                                    onclick="toggleContent('home')"><b>Home</b></a>
+                            </li>
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="https://www.otorgartourandtravels.com/about-us.html"
+                                    onclick="toggleContent('about')"><b>About Us</b></a>
+                            </li>
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="https://www.otorgartourandtravels.com/Blog.html"
+                                    onclick="toggleContent('travel')"><b>Blog</b></a>
+                            </li>
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="#"
+                                    onclick="toggleContent('hotel')"><b>Hotel Deals</b></a>
+                            </li>
+                            <li class="nav-item ms-3">
+                                <a class="nav-link text-black font-weight-bold" href="https://www.otorgartourandtravels.com/contact-us.html"
+                                    onclick="toggleContent('contact')"><b>Contact Us</b></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Phone Number with Click-to-Call and Blinking Call Icon -->
+                    <div class="col-auto contact-phone d-flex align-items-center" style="margin-top: -21px;">
+                        <a href="tel:+18556540444" class="text-dark d-flex align-items-center">
+                            <img src="OtorImage/call-component-header.gif" alt="Call for Deals"
+                                style="max-height: 30px; margin-right: 10px;" />
+                            <div>
+                                <!-- <p class="m-0">Call 24/7 for our best deals</p> -->
+                                <p class="m-0" style="color: white;"><strong>+1877-747-7062</strong></p>
+
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+    </div>
+    
+
+    <div class="ailine">
+        <img src="OtorImage/skyj.jpg" class="responsive-img" />
+    </div>
+
+<!-- Include Bootstrap and Font Awesome -->
+<!-- Example for your <head> section:
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+-->
+
+<div class="container-fluid mt-2 px-4">
+    <div class="card bg-white w-100 mx-auto">
+       <div class="card-header bg-costom text-white d-flex justify-content-center align-items-center" style="background: linear-gradient(to right, #2247ad, #41c3e0);">
+    <i class="fas fa-concierge-bell me-2" style="font-size: 1.5rem;"></i>
+    <h5 class="mb-0 text-center">Service Policy – Otorgar Tour & Travels Pvt Ltd</h5>
+</div>
+
+        <div class="card-body">
+            <p>
+                At Otorgar Tour & Travels Pvt Ltd, we are committed to delivering reliable, transparent, and timely travel services. By booking with us, you agree to the following terms:
+            </p>
+
+            <p><strong>1. Booking Confirmation</strong><br>
+            All bookings are subject to availability and will be confirmed only after full or partial payment (as per the product).</p>
+
+            <p><strong>2. Third-Party Services</strong><br>
+            We act as a booking agent for airlines, hotels, and travel vendors. Their individual terms and conditions may apply and are outside our control.</p>
+
+            <p><strong>3. Pricing</strong><br>
+            All prices are subject to change due to airline fare rules, taxes, surcharges, or availability until ticket issuance or booking confirmation.</p>
+
+            <p><strong>4. E-Ticket / Travel Voucher Delivery</strong><br>
+            Tickets or travel vouchers will be delivered to your registered email address after payment confirmation.</p>
+
+            <hr>
+
+            <h5><i class="fas fa-undo-alt me-2"></i>Refund & Cancellation Policy</h5>
+
+            <p><strong>1. Flight Tickets</strong><br>
+            Refunds are processed based on the airline’s fare rules. Some tickets may be non-refundable.<br>
+            If refundable, cancellation charges will apply as per airline and service fees from our end.<br>
+            <strong>Processing time:</strong> 7–21 business days depending on the airline.</p>
+
+            <p><strong>2. Holiday Packages / Hotels</strong><br>
+            Cancellation before 15 days of departure: <strong>75% refund</strong><br>
+            Cancellation within 7–14 days: <strong>50% refund</strong><br>
+            Less than 7 days: <strong>No refund</strong></p>
+
+            <p><strong>3. Service Charges</strong><br>
+            Our booking/service fee is <strong>non-refundable</strong> in any case.<br>
+            Date changes or modifications will incur additional charges.</p>
+
+            <p><strong>4. Refund Mode</strong><br>
+            Refunds will be processed to the original payment method used at the time of booking.</p>
+
+            <p><strong>5. Force Majeure</strong><br>
+            Refunds may not be possible for cancellations due to events beyond control (natural disasters, pandemic restrictions, political unrest, etc.).</p>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid p-0"> <!-- container-fluid ensures full width -->
+    <!-- Card for the airline image and text -->
+    <div class="card shadow-lg w-100"> <!-- w-100 makes the card full width -->
+        <div class="card-body">
+            <!-- First Image Section -->
+            <div class="ailine">
+                <img src="OtorImage/Reviews.jpg" alt="Airline Deal" style="width: 100%; height: auto; object-fit: cover;" />
+            </div>
+
+        
+        </div>
+    </div>
+</div>
+
+
+
+    <!-- Launching Soon Section -->
+    <div class="component-city-content">
+        <div class="row">
+            <div class="col-xs-12 text-center">
+                <!-- Other Popular Deals Card -->
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Section Title -->
+                        <h2 class="card-title">Other Popular Deals</h2>
+                        <p class="lead">Stay tuned for exciting travel deals and offers.</p>
+    
+                        <!-- Image Slider/Deal Cards -->
+                        <div class="row">
+                            <div class="col-md-2 mb-4">
+                                <div class="image-container">
+                                    <img src="OtorImage/deals-under-99-sm.jpg" class="img-fluid" />
+                                    <h6>Deals Under 99</h6>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-2 mb-4">
+                                <div class="image-container">
+                                    <img src="OtorImage/winter-travel-offers-sm.jpg" class="img-fluid" />
+                                    <h6>Winter Travel Offers</h6>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-2 mb-4">
+                                <div class="image-container">
+                                    <img src="OtorImage/business-class-flight-deals-sm.jpg" class="img-fluid" />
+                                    <h6>Business Class
+                                    </div>
+                                </div>
+                                <div class="col-md-2 mb-4">
+                                    <div class="image-container">
+                                        <img src="OtorImage/deal-99.webp" class="img-fluid" />
+                                        <h6>Deal-99
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 mb-4">
+                                        <div class="image-container">
+                                            <img src="OtorImage/first-class.webp" class="img-fluid" />
+                                            <h6>Fist- Class
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 mb-4">
+                                            <div class="image-container">
+                                                <img src="OtorImage/one.webp" class="img-fluid" />
+                                                <h6>One- Class
+                                                </div>
+                                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>  
+            </div></div>
+      <div class="ailine">
+    <img src="OtorImage/jjjj.jpg" alt="Airline Deal" class="img-fluid" style="width: 100%; height: auto; object-fit: cover;" />
+</div>
+    <!-- Footer Section -->
+ <footer class="footer" style=" margin-top: -50px; background: linear-gradient(to right, #2247ad, #41c3e0); padding: 2rem 0; color: white;">
+    <!-- Quick Links Section -->
+    <div class="container">
+        <div class="quick-links" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 2rem;">
+           
+
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/home.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Home
+                </a>
+            </div>
+
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/contact-us.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Contact Us
+                </a>
+            </div>
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/service.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Service Policy
+                </a>
+            </div>
+
+            
+            
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/Terms&Conditions.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Terms & Conditions
+                </a>
+            </div>
+            
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/privacy-policy.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Privacy Policy
+                </a>
+            </div>
+            
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/cancellation-policy.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Cancellation Policy
+                </a>
+            </div>
+            
+            <div class="link-item" style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1.5rem; transition: all 0.3s ease;">
+                <a href="https://www.otorgartourandtravels.com/refund-policy.html" style="color: white; text-decoration: none; display: flex; align-items: center;">
+                    <i class="fas fa-hand-point-right" style="font-size: 13px; margin-right: 8px;"></i>
+                    Refund Policy
+                </a>
+            </div>
+        </div>
+        
+        <!-- Hover effect for links -->
+        <style>
+            .link-item:hover {
+                background: rgba(255,255,255,0.2) !important;
+                transform: translateY(-3px);
+            }
+        </style>
+    </div>
+
+    <!-- Disclaimer Section -->
+    <div class="container" style="max-width: 900px; margin: 0 auto 2rem;">
+        <p style="text-align: center; font-size: 0.85rem; line-height: 1.6; padding: 0 1rem;">
+            <strong>Disclaimer:</strong> otorgartourandtravels.com is an independent online travel company and is unrelated to any third party. We use the Travelpayouts Affiliate Network and other affiliate tools on our website to encourage visitors to book flights, hotels, cars, and other travel services. otorgartourandtravels.com earns commissions by advertising and linking to Travelpayouts. We also use Google Ads services to bring traffic to our site and strictly follow Google Ads policies.
+        </p>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="container">
+        <div class="contact-info" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center;">
+                <i class="fas fa-map-marker-alt" style="margin-right: 10px; font-size: 1.1rem;"></i>
+                <span>47 Grant St, Rutherford, NJ 07073, USA</span>
+            </div>
+            
+            <div style="display: flex; align-items: center;">
+                <i class="fas fa-phone-alt" style="margin-right: 10px; font-size: 1.1rem;"></i>
+                <span>+1877-747-7062</span>
+            </div>
+            
+            <div style="display: flex; align-items: center;">
+                <i class="fas fa-envelope" style="margin-right: 10px; font-size: 1.1rem;"></i>
+                <span>Info@OtorgartourandTravels.org</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="container text-center" style="padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2);">
+        <p style="margin: 0; font-size: 0.9rem;">© 2024 otorgartourandtravels.com All rights reserved</p>
+    </div>
+</footer>
+
+<!-- Airline Deal Banner -->
+<div class="airline-deal" style="width: 100%; overflow: hidden;">
+    <img src="OtorImage/dddd.jpg" alt="Airline Deal" style="width: 100%; height: auto; display: block;"/>
+</div>
+
+   <!-- Font Awesome 6 CDN -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+ <!-- Bootstrap 5.3.0-alpha1 JS & Popper.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <!-- Latest jQuery -->
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+        <!-- Popper.js for Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <!-- Include necessary external JS libraries -->
+
+        <!-- Bootstrap JS and Popper.js -->
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+       
+    <script>
+            // Initialize passenger count
+            // Initialize passenger count
+            var passengerCount = 1;
+    
+            // Increase passenger count
+            $("#increase").on("click", function () {
+                if (passengerCount < 5) {
+                    passengerCount++;
+                    $("#passengerCount").val(passengerCount);  // Update the passenger count field
+                }
+            });
+    
+            // Decrease passenger count
+            $("#decrease").on("click", function () {
+                if (passengerCount > 1) {
+                    passengerCount--;
+                    $("#passengerCount").val(passengerCount);  // Update the passenger count field
+                }
+            });
+    
+            document.addEventListener("DOMContentLoaded", function () {
+                var airports = [
+                    { name: "Los Angeles Airport", city: "LAX", icon: "fa-solid fa-plane-departure" },
+                    
+                    { name: "Bob Hope Airport", city: "BUR", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Long Beach Airport", city: "LGB", icon: "fas fa-plane-arrival" },
+                    { name: "Santa Ana Airport", city: "SNA", icon: "fas fa-plane-departure" },
+                    { name: "John F. Kennedy Airport", city: "JFK", icon: "fas fa-plane-arrival" },
+                    { name: "LaGuardia Airport", city: "LGA", icon: "fas fa-plane-departure" },
+                    { name: "Newark Liberty International Airport", city: "EWR", icon: "fas fa-plane-arrival" },
+                    { name: "Orlando International Airport", city: "MCO", icon: "fas fa-plane-departure" },
+                    { name: "Sanford International Airport", city: "SFB", icon: "fas fa-plane-arrival" },
+                    { name: "McCarran International Airport", city: "LAS", icon: "fas fa-plane-departure" },
+                    { name: "Chicago Midway Airport", city: "MDW", icon: "fas fa-plane-arrival" },
+                    { name: "O'Hare International Airport", city: "ORD", icon: "fas fa-plane-departure" },
+                    { name: "Charles de Gaulle Airport", city: "CDG", icon: "fas fa-plane-arrival" },
+                    { name: "Orly Airport", city: "ORY", icon: "fas fa-plane-departure" },
+                    { name: "Beauvais Tille Airport", city: "BVA", icon: "fas fa-plane-departure" },
+                    { name: "Sydney Kingsford Smith Airport", city: "SYD", icon: "fas fa-plane-arrival" },
+                    { name: "Don Mueang International Airport", city: "DMK", icon: "fas fa-plane-departure" },
+                    { name: "Suvarnabhumi Airport", city: "BKK", icon: "fas fa-plane-arrival" },
+                    { name: "Dubai International Airport", city: "DXB", icon: "fas fa-plane-departure" },
+                    { name: "Al Maktoum International Airport", city: "DWC", icon: "fas fa-plane-arrival" },
+                    { name: "Heathrow Airport", city: "LHR", icon: "fas fa-plane-departure" },
+                    { name: "Gatwick Airport", city: "LGW", icon: "fas fa-plane-arrival" },
+                    { name: "London City Airport", city: "LCY", icon: "fas fa-plane-departure" },
+                    { name: "Stansted Airport", city: "STN", icon: "fas fa-plane-arrival" },
+                    { name: "Luton Airport", city: "LTN", icon: "fas fa-plane-departure" },
+                    { name: "Incheon International Airport", city: "ICN", icon: "fas fa-plane-arrival" },
+                    { name: "Hong Kong International Airport", city: "HKG", icon: "fas fa-plane-departure" },
+                    { name: "Changi Airport", city: "SIN", icon: "fas fa-plane-arrival" },
+                    { name: "Ninoy Aquino International Airport", city: "MNL", icon: "fas fa-plane-departure" },
+                    { name: "Kuala Lumpur International Airport", city: "KUL", icon: "fas fa-plane-arrival" },
+                    { name: "Indira Gandhi International Airport", city: "DEL", icon: "fa-solid fa-plane-departure" },
+                    { name: "Cape Town International Airport", city: "CPT", icon: "fas fa-plane-arrival" },
+                    { name: "O.R. Tambo International Airport", city: "JNB", icon: "fas fa-plane-departure" },
+                    { name: "Zurich Airport", city: "ZRH", icon: "fas fa-plane-arrival" },
+                    { name: "Frankfurt Airport", city: "FRA", icon: "fas fa-plane-departure" },
+                    { name: "Munich Airport", city: "MUC", icon: "fas fa-plane-arrival" },
+                    { name: "Amsterdam Schiphol Airport", city: "AMS", icon: "fas fa-plane-departure" },
+                    { name: "Brussels Airport", city: "BRU", icon: "fas fa-plane-arrival" },
+                    { name: "Stockholm Arlanda Airport", city: "ARN", icon: "fas fa-plane-departure" },
+                    { name: "Vienna International Airport", city: "VIE", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Dublin Airport", city: "DUB", icon: "fas fa-plane-departure" },
+                    { name: "Barcelona El Prat Airport", city: "BCN", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Lisbon Humberto Delgado Airport", city: "LIS", icon: "fa-solid fa-plane-departure" },
+                    { name: "Adolfo Suárez Madrid–Barajas Airport", city: "MAD", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Calgary International Airport", city: "YYC", icon: "fa-solid fa-plane-departure" },
+                    
+                    { name: "San Francisco International Airport", city: "SFO", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Edmonton International Airport ", city: "YEG", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Winnipeg James Armstrong Richardson International Airport", city: "YWG", icon: "fa-solid fa-plane-departure" },
+                    { name: "Ottawa Macdonald-Cartier International Airport", city: "YOW", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Montreal Pierre Elliott Trudeau International Airport ", city: "YVR", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Toronto Pearson International Airport ", city: "YYZ", icon: "fa-solid fa-plane-departure" },
+                    
+                    { name: "Chicago O'Hare International Airport ", city: "ORD", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Miami International Airpor", city: "MIA", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Dallas/Fort Worth International Airport", city: "DFW", icon: "fa-solid fa-plane-departure" },
+                    { name: "Atlanta Hartsfield-Jackson International Airport", city: "ATL", icon: "fa-solid fa-plane-arrival" },
+                    { name: "Seattle-Tacoma International Airport ", city: "SEA", icon: "fa-solid fa-plane-arrival" },
+                    
+                    
+                    { name: "Orlando International Airport", city: "MCO", icon: "fa-solid fa-plane-departure" },
+                    { name: "Mexico City International Airport", city: "MEX", icon: "fa-solid fa-plane-departure" },
+                    { name: "Cancun International Airport", city: "CUN", icon: "fa-solid fa-plane-departure" },
+                    { name: "Guadalajara International Airport", city: "GDL", icon: "fa-solid fa-plane-departure" },
+                    { name: "Monterrey International Airport", city: "MTY", icon: "fa-solid fa-plane-departure" },
+                    { name: "Los Cabos International Airport", city: "SJD", icon: "fa-solid fa-plane-departure" },
+                    { name: "Tijuana International Airport ", city: "TIJ", icon: "fa-solid fa-plane-departure" },
+                    
+                ];
+
+    
+                // Filter airports and display options
+                function filterAirports(type) {
+                    var searchQuery = document.getElementById(type === 'departure' ? 'departureAirportSearch' : 'arrivalAirportSearch').value.toLowerCase();
+                    var filteredAirports = airports.filter(airport => airport.city.toLowerCase().includes(searchQuery) || airport.name.toLowerCase().includes(searchQuery));
+    
+                    var airportListContainer = document.getElementById(type === 'departure' ? 'departureAirportList' : 'arrivalAirportList');
+                    airportListContainer.innerHTML = '';
+    
+                    if (searchQuery !== '') {
+                        airportListContainer.style.display = 'block'; // Show the list when there's input
+    
+                        filteredAirports.forEach(airport => {
+                            var optionDiv = document.createElement('div');
+                        optionDiv.classList.add('airport-option');
+                        optionDiv.innerHTML = `<i class="${airport.icon} airport-icon"></i>${airport.name}`;
+    
+                        // Add event listener to select an airport when clicked
+                        optionDiv.addEventListener('click', function () {
+                            document.getElementById(type === 'departure' ? 'departureAirportSearch' : 'arrivalAirportSearch').value = airport.name;
+                            airportListContainer.style.display = 'none'; // Hide the list after selection
+                        });
+    
+                        airportListContainer.appendChild(optionDiv);
+                    });
+                } else {
+                        airportListContainer.style.display = 'none'; // Hide the list if input is empty
+            }
+            }
+    
+            // Show modal with selected details
+            function showModal() {
+                var departureAirport = document.getElementById('departureAirportSearch').value;
+                var arrivalAirport = document.getElementById('arrivalAirportSearch').value;
+                var departureDate = document.getElementById('departureDate').value;
+                var returnDate = document.getElementById('returnDate').value;
+                var passengers = document.getElementById('passengerCount').value;
+    
+                // Populate modal with details
+                document.getElementById('modalDepartureAirport').textContent = departureAirport;
+                document.getElementById('modalArrivalAirport').textContent = arrivalAirport;
+                document.getElementById('modalDepartureDate').textContent = departureDate;
+                document.getElementById('modalReturnDate').textContent = returnDate;
+                document.getElementById('modalPassengers').textContent = passengers;
+    
+                // Show the modal
+                var resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+                resultModal.show();
+            }
+    
+            // Redirect to the next page after confirming the search
+            function redirectAfterSearch() {
+                var departureAirport = document.getElementById('departureAirportSearch').value;
+                var arrivalAirport = document.getElementById('arrivalAirportSearch').value;
+                var departureDate = document.getElementById('departureDate').value;
+                var returnDate = document.getElementById('returnDate').value;
+                var passengers = document.getElementById('passengerCount').value;
+    
+                // Redirect to AftersearchWait.aspx with query parameters
+                var redirectUrl = 'AftersearchWait.aspx?' +
+                                  'departureAirport=' + encodeURIComponent(departureAirport) +
+                                  '&arrivalAirport=' + encodeURIComponent(arrivalAirport) +
+                                  '&departureDate=' + encodeURIComponent(departureDate) +
+                                  '&returnDate=' + encodeURIComponent(returnDate) +
+                                  '&passengers=' + encodeURIComponent(passengers);
+    
+                window.location.href = redirectUrl; // Redirect to AftersearchWait.aspx
+            }
+    
+            // Attach event listeners to the search input fields
+            document.getElementById('departureAirportSearch').addEventListener('keyup', function () { filterAirports('departure'); });
+            document.getElementById('arrivalAirportSearch').addEventListener('keyup', function () { filterAirports('arrival'); });
+    
+            window.onload = function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const departureAirport = urlParams.get('departureAirport');
+    const arrivalAirport = urlParams.get('arrivalAirport');
+    const departureDate = urlParams.get('departureDate');
+    const returnDate = urlParams.get('returnDate');
+    const passengerCount = urlParams.get('passengerCount');
+    
+    // Fetch the Google Flights URL from session storage
+    const googleFlightsUrl = sessionStorage.getItem("googleFlightsUrl");
+
+    // Populate the results container with search details
+    const resultsContainer = document.getElementById('resultsContainer');
+    const flightInfo = `
+        <h3>Flight Search Results:</h3>
+        <p><strong>Departure:</strong> ${departureAirport} to ${arrivalAirport}</p>
+        <p><strong>Departure Date:</strong> ${departureDate}</p>
+        <p><strong>Passengers:</strong> ${passengerCount}</p>
+    `;
+    resultsContainer.innerHTML = flightInfo;
+
+    // Add a link to Google Flights
+    const googleFlightsLink = `
+        <h4>Find more flights:</h4>
+        <a href="${googleFlightsUrl}" target="_blank" class="btn btn-primary">
+            Search on Google Flights
+        </a>
+    `;
+    resultsContainer.innerHTML += googleFlightsLink;
+}
+
+            });
+    
+        </script>
+    
+</body>
+
+</html>
